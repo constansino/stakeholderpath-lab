@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StakeholderPath Lab</title>
+    <meta
+      name="description"
+      content="StakeholderPath Lab helps freelancers, consultants, and agencies turn a messy buying group into a cleaner champion brief, approver note, proof angle, and next-step path."
+    />
+    <meta property="og:title" content="StakeholderPath Lab" />
+    <meta
+      property="og:description"
+      content="Generate a stakeholder map, champion brief, approver note, blocker response, proof angle, and follow-up email for multi-person deals."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="hero">
+        <section class="hero__copy">
+          <p class="eyebrow">Champion -> approver -> proof -> next move</p>
+          <h1>StakeholderPath Lab</h1>
+          <p class="hero__lede">
+            Turn a messy buying group into a clearer internal path with role-by-role notes,
+            decision support, and one follow-up message the champion can actually use.
+          </p>
+          <div class="hero__chips">
+            <span>Stakeholder map</span>
+            <span>Champion brief</span>
+            <span>Approver note</span>
+            <span>Proof angle</span>
+            <span>Follow-up email</span>
+          </div>
+        </section>
+
+        <aside class="hero__card">
+          <p class="hero__card-label">Best for</p>
+          <ul>
+            <li>Multi-person B2B deals</li>
+            <li>Internal champion support</li>
+            <li>Cross-functional approvals</li>
+            <li>Complex proposal follow-up</li>
+          </ul>
+        </aside>
+      </header>
+
+      <main class="layout">
+        <section class="panel panel--form">
+          <div class="panel__head">
+            <div>
+              <p class="section-label">Input</p>
+              <h2>Buying Group</h2>
+            </div>
+            <button id="sampleButton" class="button button--ghost" type="button">Load sample</button>
+          </div>
+
+          <form id="stakeholderForm" class="form-grid">
+            <label class="field field--wide">
+              <span>Main outcome they want</span>
+              <textarea
+                id="goal"
+                name="goal"
+                rows="3"
+                placeholder="Clarify the homepage, improve lead quality, and get stronger demo conversion before the next campaign cycle."
+                required
+              ></textarea>
+            </label>
+
+            <label class="field">
+              <span>Champion</span>
+              <input
+                id="champion"
+                name="champion"
+                type="text"
+                placeholder="Head of Growth"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>Approver</span>
+              <input
+                id="approver"
+                name="approver"
+                type="text"
+                placeholder="CEO"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>Blocker / skeptic</span>
+              <input
+                id="blocker"
+                name="blocker"
+                type="text"
+                placeholder="Operations lead worried about bandwidth"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>Your offer</span>
+              <input
+                id="offer"
+                name="offer"
+                type="text"
+                placeholder="Homepage rewrite plus conversion messaging sprint"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>Best proof available</span>
+              <input
+                id="proof"
+                name="proof"
+                type="text"
+                placeholder="Similar SaaS messaging project that improved demo quality before launch"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>Main concern inside the group</span>
+              <input
+                id="concern"
+                name="concern"
+                type="text"
+                placeholder="Whether the team can absorb the project this month"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>Best next step</span>
+              <input
+                id="nextStep"
+                name="nextStep"
+                type="text"
+                placeholder="Send a decision-ready summary and hold a short approver review"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>Tone</span>
+              <select id="tone" name="tone">
+                <option value="clear">Clear</option>
+                <option value="strategic">Strategic</option>
+                <option value="supportive">Supportive</option>
+                <option value="executive">Executive</option>
+              </select>
+            </label>
+
+            <div class="form-actions">
+              <button class="button" type="submit">Build stakeholder pack</button>
+              <button id="resetButton" class="button button--ghost" type="reset">Reset</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel panel--results">
+          <div class="panel__head">
+            <div>
+              <p class="section-label">Output</p>
+              <h2>Stakeholder Pack</h2>
+            </div>
+            <button id="copyButton" class="button button--ghost" type="button">Copy all</button>
+          </div>
+
+          <div class="cards">
+            <article class="card">
+              <p class="card__label">Stakeholder map</p>
+              <p id="stakeholderMap" class="muted">The stakeholder map will appear here.</p>
+            </article>
+
+            <article class="card">
+              <p class="card__label">Champion brief</p>
+              <p id="championBrief" class="muted">The champion brief will appear here.</p>
+            </article>
+
+            <article class="card">
+              <p class="card__label">Approver note</p>
+              <p id="approverNote" class="muted">The approver note will appear here.</p>
+            </article>
+
+            <article class="card">
+              <p class="card__label">Blocker response</p>
+              <p id="blockerResponse" class="muted">The blocker response will appear here.</p>
+            </article>
+
+            <article class="card">
+              <p class="card__label">Proof angle</p>
+              <p id="proofAngle" class="muted">The proof angle will appear here.</p>
+            </article>
+
+            <article class="card">
+              <p class="card__label">Path note</p>
+              <p id="pathNote" class="muted">The path note will appear here.</p>
+            </article>
+
+            <article class="card card--full">
+              <p class="card__label">Follow-up email</p>
+              <pre id="followupEmail" class="output muted">The follow-up email will appear here.</pre>
+            </article>
+
+            <article class="card">
+              <p class="card__label">Settlement wallet</p>
+              <div class="wallet-box">
+                <code id="walletAddress">0xB3e9568A9cbB624403743340358c85CCce130893</code>
+                <button id="walletButton" class="button button--ghost button--small" type="button">
+                  Copy wallet
+                </button>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
